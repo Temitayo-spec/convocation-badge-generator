@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Convocation Badge Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Extra styles for the badge inputs */
+      .form-group.half-width {
+        display: inline-block;
+        width: 48%;
+        margin-right: 2%;
+      }
+      .form-group.half-width:last-child {
+        margin-right: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Convocation Badge Generator</h1>
+        <p>Badge Style Edition</p>
+      </div>
+
+      <div class="main-content">
+        <div class="left-panel">
+          <div class="preview-section">
+            <h2>Preview</h2>
+            <div class="canvas-container">
+              <canvas id="preview-canvas" width="800" height="1000"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <div class="upload-section">
+            <h2>Upload Your Photo</h2>
+            <div class="upload-area" id="upload-area">
+              <div class="upload-content">
+                <div class="upload-icon">📷</div>
+                <p>Click here to upload your photo</p>
+                <p class="upload-hint">Portrait photos work best</p>
+                <p class="upload-mobile-hint" id="upload-mobile-hint"></p>
+              </div>
+            </div>
+            <input
+              type="file"
+              id="photo-upload"
+              accept="image/*"
+              style="display: none"
+            />
+
+            <!-- Upload Progress -->
+            <div
+              class="upload-progress"
+              id="upload-progress"
+              style="display: none"
+            >
+              <div class="progress-content">
+                <div class="progress-spinner">
+                  <div class="spinner-ring"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Processing...</p>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Success -->
+            <div
+              class="upload-success"
+              id="upload-success"
+              style="display: none"
+            >
+              <div class="success-content">
+                <div class="success-icon">✅</div>
+                <p>Photo uploaded successfully!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>Your Details</h2>
+            <div class="form-group">
+              <label for="name-input">Full Name:</label>
+              <input
+                type="text"
+                id="name-input"
+                placeholder="e.g. Okebello Nimotalai Iyanu"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="dept-input">Department & Class:</label>
+              <input
+                type="text"
+                id="dept-input"
+                placeholder="e.g. CHEMICAL ENGINEERING, CLASS OF 2023"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="degree-input">Degree:</label>
+              <input
+                type="text"
+                id="degree-input"
+                placeholder="e.g. Bachelor of Science, Hons"
+              />
+            </div>
+          </div>
+
+          <div class="action-section">
+            <button
+              id="generate-btn"
+              class="btn btn-primary btn-large"
+              disabled
+            >
+              <span class="btn-icon">✨</span>
+              Generate Profile
+            </button>
+            <p class="status-message" id="status-message">
+              Please upload a photo and enter your name
+            </p>
+
+            <div class="share-section" id="share-section" style="display: none">
+              <div class="success-badge">
+                <span class="badge-icon">🎉</span>
+                <div class="badge-text">
+                  <h3>Generated Successfully!</h3>
+                </div>
+              </div>
+
+              <div class="download-section">
+                <button id="download-btn" class="btn btn-primary">
+                  <span class="btn-icon">💾</span>
+                  Download Image
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="bottom_badge.js"></script>
+  </body>
+</html>
